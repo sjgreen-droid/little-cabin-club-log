@@ -300,7 +300,7 @@ textarea.ln.gm{line-height:44px;min-height:176px;background:repeating-linear-gra
 #toast.on{animation:tsin .22s ease both}
 @keyframes tsin{from{opacity:0;transform:translate(-50%,6px)}}
 }
-@media(min-width:1000px){.duo.gd{align-items:stretch}.gd>div:first-child{display:flex;flex-direction:column}.gd .mmo{flex:1;display:flex;flex-direction:column}.gd .mmo textarea{flex:1;resize:none}}
+@media(min-width:1000px){.duo.gd{align-items:stretch}.gd>div:first-child{display:flex;flex-direction:column}.gd .mmo{flex:1;display:flex;flex-direction:column}.gd .mmo textarea{resize:none}}
 </style>
 </head>
 <body>
@@ -791,7 +791,10 @@ const allDone=d=>{const sc=list().filter(r=>isS(r,d));return sc.length>0&&sc.eve
 function countUp(t0){const D=750,step=()=>{const p=Math.min(1,(performance.now()-t0)/D),q=1-Math.pow(1-p,3);
  document.querySelectorAll('#view .fig b').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;if(b.dataset.t==null){const m=/^\d+/.exec(n.data);if(!m)return;b.dataset.t=m[0];b.dataset.r=n.data.slice(m[0].length)}n.data=Math.round(b.dataset.t*q)+b.dataset.r});
  if(p<1&&V.view==='review')requestAnimationFrame(step)};requestAnimationFrame(step)}
+function fitMm(){const t=document.querySelector('.gd .mmo textarea'),b=[...document.querySelectorAll('.gd .bkr')].pop();if(!t||!b)return;t.style.height='';t.style.marginTop='';if(!matchMedia('(min-width:1000px)').matches)return;const a=b.getBoundingClientRect().bottom-t.getBoundingClientRect().top;if(a<176)return;const n=Math.floor(a/44);t.style.height=n*44+'px';t.style.marginTop=(a-n*44)+'px'}
+addEventListener('resize',()=>{clearTimeout(fitMm.t);fitMm.t=setTimeout(fitMm,80)});if(document.fonts)document.fonts.ready.then(fitMm);
 function fx(){
+ fitMm();
  const v=$('#view'),now=performance.now();
  if(motion()&&ENT&&ENT.v===V.view&&now-ENT.t<1200){const el=now-ENT.t;v.style.setProperty('--el',(-el)+'ms');v.classList.add('ent');clearTimeout(fx.te);fx.te=setTimeout(()=>v.classList.remove('ent'),1260-el);if(V.view==='review'&&!ENT.cu){ENT.cu=1;countUp(ENT.t)}}
  else v.classList.remove('ent');
