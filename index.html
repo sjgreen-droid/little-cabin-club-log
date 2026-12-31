@@ -300,6 +300,7 @@ textarea.ln.gm{line-height:44px;min-height:176px;background:repeating-linear-gra
 #toast.on{animation:tsin .22s ease both}
 @keyframes tsin{from{opacity:0;transform:translate(-50%,6px)}}
 }
+@media(min-width:1000px){.duo.gd{align-items:stretch}.gd>div:first-child{display:flex;flex-direction:column}.gd .mmo{flex:1;display:flex;flex-direction:column}.gd .mmo textarea{flex:1;resize:none}}
 </style>
 </head>
 <body>
@@ -625,11 +626,11 @@ function vYear(){
 function vGoals(){
  const Y=V.year,yd=get('years/'+Y)||skel('years',String(Y));
  const has=Object.keys(S.mandala).length;
- let o=`<div class="ht"><h1>Goals<i>${Y}</i></h1>${ynav()}</div><div class="duo"><div><h2 class="st">Mandalart</h2><div class="mdl">`;
+ let o=`<div class="ht"><h1>Goals<i>${Y}</i></h1>${ynav()}</div><div class="duo gd"><div><h2 class="st">Mandalart</h2><div class="mdl">`;
  o+=MPOS.map(k=>{if(!k)return `<button class="c" data-a="mcore" aria-label="가운데 목표 ${esc(yd.core)}"><b>${yd.core?esc(yd.core):'Learning<br>in daily life'}</b></button>`;const c=get('mandala/'+Y+'-'+k)||{};return `<button data-a="mcell" data-k="${k}" aria-label="${k} ${esc(c.title)}"><span class="k">${k}</span><h3>${esc(c.title)}</h3><p>${esc(c.goal)}</p><p class="ac">${esc(c.act)}</p><span class="tg">${(c.pills||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</span></button>`}).join('');
  o+=`</div>`;
  if(!has&&!notReady('mandala'))o+=`<div class="pills">${tpl()}</div>`;
- o+=`<section><h2>Memo</h2><textarea class="ln" rows="3" data-p="years/${Y}" data-n="mm" aria-label="만다라트 메모">${esc(yd.mm)}</textarea></section>`;
+ o+=`<section class="mmo"><h2>Memo</h2><textarea class="ln gm" rows="6" data-p="years/${Y}" data-n="mm" aria-label="만다라트 메모">${esc(yd.mm)}</textarea></section>`;
  const cnt=w=>Object.values(S.bucket).filter(b=>b.who===w&&b.done).length;
  o+=`</div><div><section style="margin-top:0"><h2 class="st">Bucket List</h2><div class="seg"><button data-a="bk" data-w="me" aria-pressed="${V.bk==='me'}"><i>Personal</i>나 ${cnt('me')}/25</button><button data-a="bk" data-w="us" aria-pressed="${V.bk==='us'}"><i>Together</i>함께 ${cnt('us')}/25</button></div>`;
  for(let i=1;i<=25;i++){const id=Y+'-'+V.bk+'-'+pad(i),b=get('bucket/'+id)||{};
