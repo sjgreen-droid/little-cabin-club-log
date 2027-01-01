@@ -1,7 +1,7 @@
 {
  "name": "Little Cabin Club Log 2027",
  "short_name": "Cabin Log",
- "description": "동그라미 하나로 이어 가는 한 해 노트",
+ "description": "동그라미 하나로 이어 가는 한 해 로그",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",

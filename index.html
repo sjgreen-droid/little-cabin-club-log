@@ -20,7 +20,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Little Cabin Club Log 2027</title>
 <meta name="claude:search" content="A free routine and learning log for one year, made for the phone. Each routine is a circle: tap once for the minimum version (floor), twice for the full version (ceiling). Today, week, month and year views, a mandalart, a two-column bucket list and a year-end review with back up, restore and CSV. Opens with example routines; data stays in your own browser, or in Claude when opened as an artifact. Quiet paper-planner look, Aqua Splash accents; also a habit tracker, planner, routine checker.">
-<meta name="description" content="리틀캐빈클럽이 만든 무료 한 해 노트. 동그라미 하나로 루틴을 기록하고, 1년 계획·만다라트·버킷리스트·연말 회고까지 한곳에서.">
+<meta name="description" content="리틀캐빈클럽이 만든 무료 한 해 로그. 동그라미 하나로 루틴을 기록하고, 1년 계획·만다라트·버킷리스트·연말 회고까지 한곳에서.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -32,7 +32,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Little Cabin Club Log 2027">
-<meta property="og:description" content="동그라미 하나로 이어 가는 한 해 노트. 리틀캐빈클럽이 만든 무료 노트예요.">
+<meta property="og:description" content="동그라미 하나로 이어 가는 한 해 로그. 리틀캐빈클럽이 만든 무료 로그예요.">
 <meta property="og:image" content="https://sjgreen-droid.github.io/little-cabin-club-log/og.png">
 <meta property="og:url" content="https://sjgreen-droid.github.io/little-cabin-club-log/">
 <meta name="twitter:card" content="summary_large_image">
@@ -718,7 +718,7 @@ function vReview(){
   :Object.values(S.days).filter(x=>x.d>=a&&x.d<=b&&x[V.col]).sort((x,y)=>x.d<y.d?1:-1).map(x=>({d:x.d,t:x[V.col]}));
  o+=`<section><h2>Notes</h2><div class="pills">${Object.entries(K).map(([k,t])=>`<button class="pill${V.col===k?' on':''}" data-a="col" data-c="${k}">${t}</button>`).join('')}</div>${recs.length?`<ul class="rec">${recs.map(x=>`<li><time>${md(x.d)} ${WK[dow(x.d)]}${x.w?' · '+esc(x.w):''}</time><p>${esc(x.t)}</p></li>`).join('')}</ul>`:`<p class="mute">${V.col==='rl'?'이 기간에 적은 루틴 한 줄 회고가 없어요. 루틴 편집에서 한 줄 회고를 켜 보세요.':`이 기간에 적은 ${K[V.col]}가 없어요.`}</p>`}</section>`;
  o+=colSec();
- o+=`<section><h2>Back up</h2><p class="mute">${KIND==='claude'?'기록은 Claude에 저장돼요. 한 번씩 파일로도 받아 두면 든든해요.':KIND==='trial'?'체험하며 적은 기록도 Back up으로 받아 두면, 내 노트에서 Restore로 이어서 쓸 수 있어요.':'기록은 이 브라우저에만 있어요. 한 달에 한 번 파일로 받아 두세요. 폰에서 컴퓨터로, 다른 기기로 옮길 때도 Restore로 불러오면 그대로예요.'}</p>${KIND!=='claude'?`<p class="mute bkd">${(S.meta.app||{}).bk?'마지막 Back up · '+fmt(S.meta.app.bk):'아직 Back up을 받은 적이 없어요.'}</p>`:''}<div class="pills"><button class="pill" data-a="exj">Back up</button><button class="pill" data-a="rst">Restore</button><button class="pill" data-a="exc">CSV · ${Y}</button></div></section>`;
+ o+=`<section><h2>Back up</h2><p class="mute">${KIND==='claude'?'기록은 Claude에 저장돼요. 한 번씩 파일로도 받아 두면 든든해요.':KIND==='trial'?'체험하며 적은 기록도 Back up으로 받아 두면, 내 로그에서 Restore로 이어서 쓸 수 있어요.':'기록은 이 브라우저에만 있어요. 한 달에 한 번 파일로 받아 두세요. 폰에서 컴퓨터로, 다른 기기로 옮길 때도 Restore로 불러오면 그대로예요.'}</p>${KIND!=='claude'?`<p class="mute bkd">${(S.meta.app||{}).bk?'마지막 Back up · '+fmt(S.meta.app.bk):'아직 Back up을 받은 적이 없어요.'}</p>`:''}<div class="pills"><button class="pill" data-a="exj">Back up</button><button class="pill" data-a="rst">Restore</button><button class="pill" data-a="exc">CSV · ${Y}</button></div></section>`;
  o+=`<p class="fb"><button class="lnk" data-a="invite">친구에게 보내기</button> · <a href="https://ig.me/m/little_cabin_club" target="_blank" rel="noopener">의견 보내기 · @little_cabin_club</a></p>`;
  o+=`<p class="cr"><span class="lcct">나를 잘 키우고 싶은 사람들의 회고 커뮤니티, 리틀캐빈클럽</span><br>© Little Cabin Club<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>나를 위해 고쳐 쓰는 건 자유예요. 원본은 출처와 함께 비영리로 나눌 수 있고, 고친 판을 배포하거나 판매할 수는 없어요.</p>`;
  return o;
@@ -905,9 +905,9 @@ function inAppMsg(){const ua=navigator.userAgent,u=location.origin+location.path
  return `${ios&&!kk?'<div class="iaup" aria-hidden="true"><svg viewBox="0 0 300 44"><rect x="1" y="1" width="298" height="42" rx="10" class="b"/><circle cx="24" cy="22" r="13" class="b"/><path d="M19 17l10 10M29 17l-10 10" class="b"/><rect x="95" y="15" width="110" height="6" rx="3" class="f"/><rect x="120" y="26" width="60" height="4" rx="2" class="f"/><circle cx="276" cy="22" r="15" class="h"/><circle cx="269" cy="22" r="2.2" class="d"/><circle cx="276" cy="22" r="2.2" class="d"/><circle cx="283" cy="22" r="2.2" class="d"/></svg><span>인스타 화면 <b>맨 위 오른쪽 ···</b> → <b>외부 브라우저로 열기</b></span></div>':''}<p class="iab">지금은 앱 안의 브라우저로 열렸어요. 여기서 쓴 기록은 나중에 안 보일 수 있어요.${kk?' 아래 버튼으로 사파리나 크롬에서 열어 주세요.':ios?' 위 그림처럼 사파리나 크롬으로 옮겨 주세요.':' 아래 버튼이 안 되면 오른쪽 위 <b>⋮</b> → <b>외부 브라우저로 열기</b>를 눌러 주세요.'}</p>${go?`<a class="lnk" href="${go}">외부 브라우저로 열기</a>`:''}<button class="lnk" data-a="iacopy">주소 복사</button>`}
 function msg(){
  const e=$('#msg');if(!e)return;const ex=(S.meta.app||{}).ex;let h='';
- if(inApp())h=inAppMsg();else if(KIND==='trial')h=`<p>체험용 노트예요. 마음껏 눌러 보세요. 창을 닫으면 처음으로 돌아가요.</p>${GUIDE.startsWith('http')?`<a class="lnk" href="${GUIDE}" target="_blank" rel="noopener">내 노트 받기</a>`:''}`;
+ if(inApp())h=inAppMsg();else if(KIND==='trial')h=`<p>체험용 로그예요. 마음껏 눌러 보세요. 창을 닫으면 처음으로 돌아가요.</p>${GUIDE.startsWith('http')?`<a class="lnk" href="${GUIDE}" target="_blank" rel="noopener">내 로그 받기</a>`:''}`;
  else if(KIND==='memory')h=MODE==='web'?`<p>이 창에서는 기록이 저장되지 않아요. 개인 정보 보호 모드라면 일반 창에서 열어 주세요.</p>`:`<p>이 화면에서는 기록이 저장되지 않아요. 내려받은 파일을 크롬이나 사파리, 엣지에서 열어 주세요.</p>`;
- else if(ex)h=`<p>예시로 채워 둔 노트예요. 루틴을 눌러 내 것으로 고쳐 쓰거나, 비우고 새로 시작할 수 있어요.</p><button class="lnk" data-a="keep">이대로 쓰기</button><button class="lnk" data-a="wipe">모두 비우기</button>`;
+ else if(ex)h=`<p>예시로 채워 둔 로그예요. 루틴을 눌러 내 것으로 고쳐 쓰거나, 비우고 새로 시작할 수 있어요.</p><button class="lnk" data-a="keep">이대로 쓰기</button><button class="lnk" data-a="wipe">모두 비우기</button>`;
  if(!h&&KIND==='local'&&MODE!=='demo'){const ap=S.meta.app||{},T=today(),gap=x=>Math.round((pd(T)-pd(x))/864e5),n=Object.values(S.days).filter(x=>x.c&&Object.keys(x.c).length).length;if((ap.bk?gap(ap.bk)>=30:n>=14)&&!(ap.bks&&gap(ap.bks)<7))h=`<p>${ap.bk?'마지막 Back up이 '+gap(ap.bk)+'일 전이에요.':'기록이 제법 쌓였어요.'} 기록은 이 브라우저에만 있으니 파일로 한 번 받아 두세요.</p><button class="lnk" data-a="exj">지금 받기</button><button class="lnk" data-a="bklater">다음에</button>`}
  if(!h&&MODE==='web'&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){let off=false;try{off=!!localStorage.getItem('learning-log-2027-ih')}catch(e){}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!off&&ios)h=`<div class="a2h"><p>홈 화면에 추가하면 아이콘 하나로 앱처럼 열려요.</p><ol><li><em>1</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H5.5v10.5h13V10H16"/></svg><span><b>공유</b> 버튼<small>사파리는 아래쪽(안 보이면 ··· 안), 크롬은 주소창 오른쪽</small></span></li><li><em>2</em><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span><b>홈 화면에 추가</b><small>목록을 조금 내려요</small></span></li><li><em>3</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9.5h11V10M10.5 19.5v-5h3v5"/></svg><span>오른쪽 위 <b>추가</b><small>이제 오두막 아이콘으로 열어요</small></span></li></ol></div><button class="lnk" data-a="ihx">닫기</button>`;else if(!off&&window.__bip)h=`<p>앱으로 설치해 두면 아이콘 하나로 열려요.</p><button class="lnk" data-a="inst">설치하기</button><button class="lnk" data-a="ihx">닫기</button>`}
  e.hidden=!h;e.innerHTML=h?`<div>${h}</div>`:'';
@@ -917,7 +917,7 @@ function restore(f){
  rd.onload=()=>{let o;try{o=JSON.parse(rd.result)}catch(e){toast('Back up 파일이 아니에요.');return}
   if(!o||typeof o!=='object'||typeof o.routines!=='object'||typeof o.days!=='object'){toast('Back up 파일이 아니에요.');return}
   const n=Object.keys(o.routines).length,dn=Object.keys(o.days).length,when=typeof o.exported==='string'?fmt(o.exported.slice(0,10)):'';
-  openSheet(`<h3>Restore</h3><p>${when?esc(when)+'에 받은 ':''}Back up 파일이에요. 루틴 ${n}개, 기록한 날 ${dn}일이 들어 있어요.</p><p class="mute">불러오면 지금 노트의 기록은 이 파일 내용으로 바뀌어요.</p><div class="acts"><button class="pill sv" type="submit">불러오기</button><button class="pill" type="button" data-a="x">닫기</button></div>`,
+  openSheet(`<h3>Restore</h3><p>${when?esc(when)+'에 받은 ':''}Back up 파일이에요. 루틴 ${n}개, 기록한 날 ${dn}일이 들어 있어요.</p><p class="mute">불러오면 지금 로그의 기록은 이 파일 내용으로 바뀌어요.</p><div class="acts"><button class="pill sv" type="submit">불러오기</button><button class="pill" type="button" data-a="x">닫기</button></div>`,
   ()=>{doRestore(o)});
  };
  rd.readAsText(f);
@@ -989,7 +989,7 @@ const A={
  mcore:()=>openCore(),
  keep:()=>patch('meta/app',{ex:false}),
  bklater:()=>patch('meta/app',{bks:today()}),
- invite:async()=>{const u='https://sjgreen-droid.github.io/little-cabin-club-log/',t='올해 같이 기록해 볼래? 리틀캐빈클럽 무료 노트 🏡';try{if(navigator.share){await navigator.share({title:'Little Cabin Club Log 2027',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+' '+u);toast('링크를 복사했어요. 친구에게 붙여 보내 주세요.')}catch(e){toast(u)}},
+ invite:async()=>{const u='https://sjgreen-droid.github.io/little-cabin-club-log/',t='올해 같이 기록해 볼래? 리틀캐빈클럽 무료 로그 🏡';try{if(navigator.share){await navigator.share({title:'Little Cabin Club Log 2027',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+' '+u);toast('링크를 복사했어요. 친구에게 붙여 보내 주세요.')}catch(e){toast(u)}},
  iacopy:async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);toast('주소를 복사했어요. 사파리나 크롬 주소창에 붙여 넣어 주세요.')}catch(e){toast(u)}},
  ihx:()=>{try{localStorage.setItem('learning-log-2027-ih','1')}catch(e){}msg()},
  inst:async()=>{const p=window.__bip;if(!p)return;window.__bip=null;p.prompt();try{await p.userChoice}catch(e){}msg()},
