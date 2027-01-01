@@ -1031,7 +1031,7 @@ H&&H.ready?H.ready(start):start(H&&H.data||{});
 }
 </script>
 <script>
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;try{msg()}catch(_){}});addEventListener('appinstalled',()=>{window.__bip=null;try{msg()}catch(_){}});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
