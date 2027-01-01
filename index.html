@@ -55,7 +55,7 @@ button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-c
 
 claude-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:calc(36px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
 .tl{font:500 18px/1 "Cormorant Garamond",serif;color:var(--g)}.tl i{color:var(--sub);margin-left:.25em}
-.tl{flex:1 1 auto;min-width:0}#sy{font-size:13px;color:var(--sub);white-space:nowrap}
+.tl{flex:1 1 auto;min-width:0}#sy{font-size:13px;color:var(--sub);white-space:nowrap}button#sy{background:none;border:0;padding:0;margin:0;font:inherit;font-size:13px;color:var(--sub);cursor:default;min-height:32px}html[data-kind=local] button#sy{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
 #tm{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:6px}
 #tm::before{content:"";width:15px;height:15px;border-radius:50%;box-sizing:border-box;border:1px solid var(--g);background:linear-gradient(90deg,var(--g) 50%,transparent 0);transition:transform .35s ease}
 #tm[data-on=dark]::before{transform:rotate(180deg)}
@@ -304,7 +304,7 @@ textarea.ln.gm{line-height:44px;min-height:176px;background:repeating-linear-gra
 </style>
 </head>
 <body>
-<claude-header><span class="tl">Little Cabin Club Log<i>2027</i></span><span id="sy" aria-live="polite">여는 중</span><button id="tm" type="button"></button></claude-header>
+<claude-header><span class="tl">Little Cabin Club Log<i>2027</i></span><button id="sy" type="button" aria-live="polite">여는 중</button><button id="tm" type="button"></button></claude-header>
 <div id="msg" hidden></div>
 <main id="view"><p class="mute">불러오는 중…</p></main>
 <nav class="tb" aria-label="화면">
@@ -490,7 +490,9 @@ async function tryW(f){
 }
 function put(p,b){const q=Q[p]||(Q[p]={b:null,busy:0});q.b=b;if(!q.busy)run(p,q);sync()}
 async function run(p,q){q.busy=1;sync();while(q.b){const b=q.b;q.b=null;await tryW(()=>db.doc(p).set(b))}q.busy=0;delete pend[p];sync()}
-function sync(){const busy=Object.values(Q).some(q=>q.busy);$('#sy').textContent=!db&&loaded?'저장소 없음':KIND==='trial'?'체험용':KIND==='memory'?'저장되지 않아요':busy?'저장 중…':loaded?(KIND==='local'?'이 브라우저에 저장':lastSave?'저장됨':''):'여는 중'}
+
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#sy')||KIND!=='local')return;location.hash='#review';setTimeout(()=>{const h=[...document.querySelectorAll('#view h2')].find(x=>x.textContent.trim()==='Back up');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},400);toast('기록은 이 브라우저에만 있어요. Back up으로 파일을 받아 두면 안전해요.')});
+function sync(){document.documentElement.dataset.kind=KIND;const busy=Object.values(Q).some(q=>q.busy);$('#sy').textContent=!db&&loaded?'저장소 없음':KIND==='trial'?'체험용':KIND==='memory'?'저장되지 않아요':busy?'저장 중…':loaded?(KIND==='local'?'이 브라우저에 저장':lastSave?'저장됨':''):'여는 중'}
 function patch(p,o){const[c,id]=split(p);const cur=get(p)||skel(c,id);const nb={...cur,...o};pend[p]=nb;S[c]={...S[c],[id]:nb};put(p,nb);render()}
 function saveF(el){
  const p=el.dataset.p,n=el.dataset.n;if(!p||!n)return;
