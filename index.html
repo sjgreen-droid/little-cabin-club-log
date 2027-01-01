@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Little Cabin Club Log 2027
-  나를 잘 키우기 위한 회고 커뮤니티, 리틀캐빈클럽
+  나를 잘 키우고 싶은 사람들의 회고 커뮤니티, 리틀캐빈클럽
   © 2026 Little Cabin Club
 
   This work is licensed under CC BY-NC-ND 4.0
@@ -720,7 +720,7 @@ function vReview(){
  o+=colSec();
  o+=`<section><h2>Back up</h2><p class="mute">${KIND==='claude'?'기록은 Claude에 저장돼요. 한 번씩 파일로도 받아 두면 든든해요.':KIND==='trial'?'체험하며 적은 기록도 Back up으로 받아 두면, 내 노트에서 Restore로 이어서 쓸 수 있어요.':'기록은 이 브라우저에만 있어요. 한 달에 한 번 파일로 받아 두세요. 폰에서 컴퓨터로, 다른 기기로 옮길 때도 Restore로 불러오면 그대로예요.'}</p>${KIND!=='claude'?`<p class="mute bkd">${(S.meta.app||{}).bk?'마지막 Back up · '+fmt(S.meta.app.bk):'아직 Back up을 받은 적이 없어요.'}</p>`:''}<div class="pills"><button class="pill" data-a="exj">Back up</button><button class="pill" data-a="rst">Restore</button><button class="pill" data-a="exc">CSV · ${Y}</button></div></section>`;
  o+=`<p class="fb"><button class="lnk" data-a="invite">친구에게 보내기</button> · <a href="https://ig.me/m/little_cabin_club" target="_blank" rel="noopener">의견 보내기 · @little_cabin_club</a></p>`;
- o+=`<p class="cr"><span class="lcct">나를 잘 키우기 위한 회고 커뮤니티, 리틀캐빈클럽</span><br>© Little Cabin Club<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>나를 위해 고쳐 쓰는 건 자유예요. 원본은 출처와 함께 비영리로 나눌 수 있고, 고친 판을 배포하거나 판매할 수는 없어요.</p>`;
+ o+=`<p class="cr"><span class="lcct">나를 잘 키우고 싶은 사람들의 회고 커뮤니티, 리틀캐빈클럽</span><br>© Little Cabin Club<br><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>나를 위해 고쳐 쓰는 건 자유예요. 원본은 출처와 함께 비영리로 나눌 수 있고, 고친 판을 배포하거나 판매할 수는 없어요.</p>`;
  return o;
 }
 
