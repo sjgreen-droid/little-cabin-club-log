@@ -409,7 +409,7 @@ const MPOS=['I','II','III','IV',null,'V','VI','VII','VIII'];
 function exDocs(Y,from,X=EX){
  const out=[];
  X.TR.forEach((r,i)=>out.push(['routines/'+r[0],{name:r[1],g:r[2],days:[...r[3]].sort(),time:r[4],kind:r[5],floor:r[6],ceil:r[7],unit:r[8],o:i,hist:[{from,days:[...r[3]].sort()}],stop:false}]));
- X.TP.forEach((r,i)=>out.push(['plan/'+Y+'-'+r[0],{y:Y,o:i,name:r[1],sub:r[2],cells:[...Array(12)].map((_,k)=>{const t=r[3][k]||'';return{t:t.replace(/^\*/,''),ms:t.startsWith('*'),ok:false}})}]));
+ X.TP.forEach((r,i)=>out.push(['plan/'+Y+'-'+r[0],{y:Y,o:i,name:r[1],sub:r[2],cells:[...Array(13)].map((_,k)=>{const t=(k?r[3][k-1]:'')||'';return{t:t.replace(/^\*/,''),ms:t.startsWith('*'),ok:false}})}]));
  X.TM.forEach(m=>out.push(['mandala/'+Y+'-'+m[0],{y:Y,k:m[0],title:m[1],goal:m[2],act:m[3],pills:m[4]}]));
  out.push(['years/'+Y,{y:Y,g:[...X.TG]}]);
  for(const w of['me','us'])X.TB[w].forEach((t,i)=>out.push(['bucket/'+Y+'-'+w+'-'+pad(i+1),{y:Y,who:w,n:i+1,t}]));
@@ -608,9 +608,9 @@ function vYear(){
  const pr=Object.entries(S.plan).map(([id,p])=>({...p,id})).sort((a,b)=>(a.o??0)-(b.o??0));
  o+=`<section style="margin-top:0"><h2 class="st">Yearly Plan</h2>`;
  if(pr.length){
-  const mm=[...Array(12)].map((_,i)=>i===0?[12,Y-1]:[i,Y]);
+  const mm=[...Array(12)].map((_,i)=>[i+1,Y]);
   o+=`<div class="scroll" data-k="yp"><table class="yp"><thead><tr><th class="name"></th>${mm.map(([m,y])=>`<th>${MS[m-1]}<small>${y!==Y?y+' ':''}${m}월</small></th>`).join('')}</tr></thead><tbody>`;
-  for(const p of pr){o+=`<tr><td class="name"><button data-a="prow" data-r="${esc(p.id)}">${esc(p.name)}<small>${esc(p.sub)}</small></button></td>`+mm.map((_,i)=>{const c=(p.cells||[])[i]||{};return `<td class="${c.ms?'ms':''}"><button data-a="pcell" data-r="${esc(p.id)}" data-i="${i}" class="${c.ok?'ok':''}" aria-label="${esc(p.name)} ${mm[i][0]}월">${esc(c.t)}</button></td>`}).join('')+'</tr>'}
+  for(const p of pr){o+=`<tr><td class="name"><button data-a="prow" data-r="${esc(p.id)}">${esc(p.name)}<small>${esc(p.sub)}</small></button></td>`+mm.map((_,i)=>{const c=(p.cells||[])[i+1]||{};return `<td class="${c.ms?'ms':''}"><button data-a="pcell" data-r="${esc(p.id)}" data-i="${i+1}" class="${c.ok?'ok':''}" aria-label="${esc(p.name)} ${mm[i][0]}월">${esc(c.t)}</button></td>`}).join('')+'</tr>'}
   o+=`</tbody></table></div>`;
  }else o+=notReady('plan')?`<p class="mute">불러오는 중…</p>`:`<p class="mute">아직 1년 계획이 없어요.</p>`;
  o+=`<div class="pills"><button class="pill" data-a="padd">행 추가</button>${!pr.length&&!notReady('plan')?tpl():''}</div></section>`;
@@ -860,13 +860,13 @@ function moveR(id,dir){const rs=list(),r=rs.find(x=>x.id===id);if(!r)return;cons
 function openPRow(id){
  const p=id?S.plan[id]:null;
  openSheet(`<h3>${p?'Plan row':'New row'}</h3>${fld('e-pn','분야',p&&p.name,'예: 영어')}${fld('e-ps','반복 행동',p&&p.sub,'예: 평일 출근길 20분')}<div class="acts"><button class="pill sv" type="submit">저장</button><button class="pill" type="button" data-a="x">닫기</button>${p?'<span class="sp1"></span>'+two('행 지우기'):''}</div>`,
- ()=>{const name=$('#e-pn').value.trim();if(!name){toast('분야 이름을 적어 주세요.');return false}const Y=V.year;const pid=id||(Y+'-'+(db?db.collection('plan').doc().id:Date.now().toString(36)));const base=p||{y:Y,o:Math.max(0,...Object.values(S.plan).map(x=>(x.o??0)+1)),cells:[...Array(12)].map(()=>({t:'',ms:false,ok:false}))};patch('plan/'+pid,{...base,name,sub:$('#e-ps').value.trim()})});
+ ()=>{const name=$('#e-pn').value.trim();if(!name){toast('분야 이름을 적어 주세요.');return false}const Y=V.year;const pid=id||(Y+'-'+(db?db.collection('plan').doc().id:Date.now().toString(36)));const base=p||{y:Y,o:Math.max(0,...Object.values(S.plan).map(x=>(x.o??0)+1)),cells:[...Array(13)].map(()=>({t:'',ms:false,ok:false}))};patch('plan/'+pid,{...base,name,sub:$('#e-ps').value.trim()})});
  $('#shf').dataset.r=id||'';$('#shf').dataset.kind='plan';
 }
 function openPCell(id,i){
  const p=S.plan[id];if(!p)return;const c=(p.cells||[])[i]||{},m=i===0?12:i;
  openSheet(`<h3>${esc(p.name)} · ${m}월</h3><label class="fl" for="e-ct">할 것</label><textarea class="ln" id="e-ct" rows="3">${esc(c.t)}</textarea><label class="chk"><input type="checkbox" id="e-ms"${c.ms?' checked':''}>마일스톤</label><label class="chk"><input type="checkbox" id="e-ok"${c.ok?' checked':''}>해냈어요</label><div class="acts"><button class="pill sv" type="submit">저장</button><button class="pill" type="button" data-a="x">닫기</button></div>`,
- ()=>{const cells=[...Array(12)].map((_,k)=>({t:'',ms:false,ok:false,...((p.cells||[])[k]||{})}));cells[i]={t:$('#e-ct').value.trim(),ms:$('#e-ms').checked,ok:$('#e-ok').checked};patch('plan/'+id,{...p,cells})});
+ ()=>{const cells=[...Array(13)].map((_,k)=>({t:'',ms:false,ok:false,...((p.cells||[])[k]||{})}));cells[i]={t:$('#e-ct').value.trim(),ms:$('#e-ms').checked,ok:$('#e-ok').checked};patch('plan/'+id,{...p,cells})});
 }
 function openCore(){
  const Y=V.year,yd=get('years/'+Y)||skel('years',String(Y));
